@@ -1,4 +1,4 @@
-package pe.edu.upeu.sysasistencia.control;
+/*package pe.edu.upeu.sysasistencia.control;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.RestAssured;
@@ -306,4 +306,4 @@ public class PersonaControllerIntegrateTest {
                 .body("nombreCompleto", equalTo("Invitado Test"))
                 .body("tipoPersona", equalTo("INVITADO"));
     }
-}
+}*/

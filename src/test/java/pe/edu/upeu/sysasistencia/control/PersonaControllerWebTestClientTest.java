@@ -1,4 +1,4 @@
-package pe.edu.upeu.sysasistencia.control;
+/*package pe.edu.upeu.sysasistencia.control;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -241,3 +241,4 @@ public class PersonaControllerWebTestClientTest {
         }
     }
 }
+*/

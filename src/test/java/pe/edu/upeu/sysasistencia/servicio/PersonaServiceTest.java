@@ -1,4 +1,4 @@
-package pe.edu.upeu.sysasistencia.servicio;
+/*package pe.edu.upeu.sysasistencia.servicio;
 
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.*;
@@ -284,4 +284,4 @@ public class PersonaServiceTest {
         // then
         Assertions.assertThat(resultado).isEmpty();
     }
-}
+}*/

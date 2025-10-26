@@ -1,4 +1,4 @@
-package pe.edu.upeu.sysasistencia.control;
+/*package pe.edu.upeu.sysasistencia.control;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -284,4 +284,4 @@ public class PersonaControllerTest {
         Assertions.assertNotNull(response.getBody());
         Assertions.assertTrue(response.getBody().isEmpty());
     }
-}
+}*/

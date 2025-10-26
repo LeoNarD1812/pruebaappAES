@@ -36,6 +36,7 @@ public class DataInitializer implements CommandLineRunner {
             crearProgramasEstudio();
             crearRoles();
             crearAccesos();
+            crearAccesosEventos();
             asignarAccesosARoles();
 
             log.info("Carga de datos completada exitosamente");
@@ -161,6 +162,32 @@ public class DataInitializer implements CommandLineRunner {
             }
         });
     }
+    private void crearAccesosEventos() {
+        List<Acceso> accesosEventos = Arrays.asList(
+                // Accesos para ADMIN y SUPERADMIN
+                crearAcceso("Eventos Generales", "/eventos-generales", "fa-calendar-alt"),
+                crearAcceso("Sesiones", "/eventos-especificos", "fa-clock"),
+                crearAcceso("Grupos Generales", "/grupos-generales", "fa-users"),
+                crearAcceso("Grupos Pequeños", "/grupos-pequenos", "fa-user-friends"),
+                crearAcceso("Gestión Participantes", "/grupo-participantes", "fa-user-plus"),
+
+                // Accesos para LIDER
+                crearAcceso("Mis Grupos", "/grupos-pequenos/lider", "fa-user-tie"),
+                crearAcceso("Registrar Asistencia", "/asistencias/registrar", "fa-check-square"),
+                crearAcceso("Ver Asistencias", "/asistencias", "fa-list-alt"),
+
+                // Accesos para todos
+                crearAcceso("Mis Asistencias", "/asistencias/persona", "fa-user-check"),
+                crearAcceso("Reportes Eventos", "/asistencias/reporte", "fa-chart-line")
+        );
+
+        accesosEventos.forEach(acceso -> {
+            if (!accesoRepository.existsByUrl(acceso.getUrl())) {
+                accesoRepository.save(acceso);
+                log.info("Acceso de evento creado: {} - {}", acceso.getNombre(), acceso.getUrl());
+            }
+        });
+    }
 
     private Acceso crearAcceso(String nombre, String url, String icono) {
         return Acceso.builder()
@@ -177,17 +204,24 @@ public class DataInitializer implements CommandLineRunner {
         // ADMIN: accesos específicos
         asignarAccesosPorNombres(Rol.RolNombre.ADMIN, Arrays.asList(
                 "Matrículas", "Importar Excel", "Sedes", "Facultades",
-                "Programas", "Reportes", "Dashboard Admin"
+                "Programas", "Reportes", "Dashboard Admin",
+                // Nuevos accesos de eventos
+                "Eventos Generales", "Sesiones", "Grupos Generales",
+                "Grupos Pequeños", "Gestión Participantes", "Ver Asistencias",
+                "Reportes Eventos"
         ));
 
-        // LIDER: dashboard líder
+        // LIDER: dashboard líder + gestión de sus grupos
         asignarAccesosPorNombres(Rol.RolNombre.LIDER, Arrays.asList(
-                "Dashboard Líder"
+                "Dashboard Líder",
+                "Mis Grupos", "Registrar Asistencia", "Ver Asistencias",
+                "Mis Asistencias"
         ));
 
-        // INTEGRANTE: dashboard integrante
+        // INTEGRANTE: dashboard integrante + ver sus asistencias
         asignarAccesosPorNombres(Rol.RolNombre.INTEGRANTE, Arrays.asList(
-                "Dashboard Integrante"
+                "Dashboard Integrante",
+                "Mis Asistencias"
         ));
     }
 
